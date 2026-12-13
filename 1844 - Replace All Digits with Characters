@@ -1,0 +1,13 @@
+class Solution {
+    public String replaceDigits(String s) {
+
+        //TC = O(n)
+        //SC = O(n)
+
+        char[] S = s.toCharArray();
+        for(int i = 1; i < s.length(); i+=2) 
+            S[i] = (char)(S[i-1] + S[i]-'0');
+
+        return new String(S);
+    }
+}
