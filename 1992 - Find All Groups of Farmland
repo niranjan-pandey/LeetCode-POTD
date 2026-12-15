@@ -1,0 +1,42 @@
+class Solution {
+    public int[][] findFarmland(int[][] land) {
+
+        //DFS 
+        //TC = O(n*m) 
+        //SC = O(n*m)
+        
+        int n = land.length;
+        int m = land[0].length;
+
+        boolean[][] visited = new boolean[n][m];
+        List<int[]> resultList = new ArrayList<>();
+
+        for(int i = 0; i < n; ++i) {
+            for(int j = 0; j < m; ++j) {
+                int[] result = new int[4];
+                if(land[i][j] == 1 && visited[i][j] == false) {
+                    dfs(i, j, n, m, land, visited, result); 
+                    result[0] = i;
+                    result[1] = j;
+                    resultList.add(result);
+                }
+            }
+        }
+        return resultList.toArray(new int[resultList.size()][]);
+    }
+
+    private void dfs(int row, int col, int n, int m, int[][] land, boolean[][] visited, int[] result) {
+
+        if(row < 0 || col < 0 || row >= n || col >= m || visited[row][col] || land[row][col] == 0)
+            return;
+
+        visited[row][col] = true;    
+        result[2] = Math.max(result[2], row);
+        result[3] = Math.max(result[3], col);  
+
+        dfs(row+1, col, n, m, land, visited, result);
+        dfs(row-1, col, n, m, land, visited, result);
+        dfs(row, col+1, n, m, land, visited, result);
+        dfs(row, col-1, n, m, land, visited, result);  
+    }
+}
