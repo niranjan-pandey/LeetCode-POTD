@@ -1,0 +1,25 @@
+class Solution {
+    public int minDeletion(String s, int K) {
+
+        //TC = O(n)
+        //SC = O(1)
+        
+        int result = 0;
+        int uniqueCnt = 0;
+        int[] freq = new int[26];
+        for(char c : s.toCharArray()) {
+            freq[c-'a']++;
+            if(freq[c-'a'] == 1)
+                uniqueCnt++;
+        }
+
+        Arrays.sort(freq);
+        for(int i = 0; i < 26; i++) {
+            if(freq[i] == 0 || uniqueCnt <= K)
+                continue;
+            result += freq[i];    
+            uniqueCnt--;
+        }
+        return result;
+    }
+}
